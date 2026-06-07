@@ -1075,6 +1075,14 @@ config SIFIVE_SERIAL
 	help
 	  This driver supports the SiFive UART. If unsure say N.
 
+config IKR_SERIAL
+	bool "IKR UART support"
+	depends on DM_SERIAL
+	help
+	  This driver supports the simple MMIO UART used by the IKR platform.
+	  It binds to device tree nodes with compatible string
+	  "ikr,uart".
+
 config STI_ASC_SERIAL
 	bool "STMicroelectronics on-chip UART"
 	depends on DM_SERIAL && ARCH_STI

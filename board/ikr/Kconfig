@@ -1,0 +1,39 @@
+if TARGET_IKR
+
+config SYS_BOARD
+    default "ikr"
+
+config SYS_VENDOR
+    default "ikr"
+
+config SYS_CPU
+    default "generic"
+
+config SYS_CONFIG_NAME
+    default "ikr"
+
+config TEXT_BASE
+    default 0x41200000 if SPL
+    default 0x40000000 if !RISCV_SMODE
+    default 0x40200000 if RISCV_SMODE && ARCH_RV64I
+    default 0x40400000 if RISCV_SMODE && ARCH_RV32I
+
+config SPL_TEXT_BASE
+    default 0x40000000
+
+config SPL_OPENSBI_LOAD_ADDR
+    hex
+    default 0x40100000
+
+config PRE_CON_BUF_ADDR
+    hex
+    default 0x41000000
+
+config BOARD_SPECIFIC_OPTIONS # dummy
+    def_bool y
+    select GENERIC_RISCV
+    imply IKR_SERIAL
+    imply CMD_SBI
+    imply PRE_CONSOLE_BUFFER
+
+endif

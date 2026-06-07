@@ -1,0 +1,5 @@
+IKR-CYCLONE10GX BOARD
+M: Mohamed Elkomy <mohamed.mokhtar.elkomy@gmail.com>
+S: Maintained
+F: board/ikr/
+F: include/configs/ikr.h
